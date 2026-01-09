@@ -1,0 +1,53 @@
+{
+  "name": "food-delivery-price-comparison",
+  "version": "1.0.0",
+  "description": "聚合外卖比价平台 - 支持美团、饿了么、京东到家的千人千面比价服务",
+  "keywords": ["food-delivery", "price-comparison", "meituan", "eleme", "jddj"],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "workspaces": [
+    "frontend",
+    "backend",
+    "crawler",
+    "shared"
+  ],
+  "scripts": {
+    "install:all": "npm install && npm run install:frontend && npm run install:backend && npm run install:crawler",
+    "install:frontend": "cd frontend && npm install",
+    "install:backend": "cd backend && npm install",
+    "install:crawler": "cd crawler && npm install",
+
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:crawler\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:crawler": "cd crawler && npm run dev",
+
+    "build": "npm run build:frontend && npm run build:backend && npm run build:crawler",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "build:crawler": "cd crawler && npm run build",
+
+    "test": "npm run test:backend && npm run test:crawler",
+    "test:backend": "cd backend && npm test",
+    "test:crawler": "cd crawler && npm test",
+
+    "lint": "npm run lint:frontend && npm run lint:backend && npm run lint:crawler",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:crawler": "cd crawler && npm run lint",
+
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  }
+}
